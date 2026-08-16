@@ -273,63 +273,6 @@ def index():
       display: grid;
       gap: 18px;
     }
-    .hero {
-      border-radius: 30px;
-      padding: 30px;
-      background: linear-gradient(140deg, rgba(255,255,255,0.74), rgba(255,247,237,0.70));
-      border: 1px solid rgba(255,255,255,0.72);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(16px);
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(22, 53, 45, 0.07);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .hero h1 {
-      margin-top: 14px;
-      font-size: clamp(2.3rem, 4vw, 4rem);
-      line-height: 0.98;
-      max-width: 820px;
-    }
-    .hero p {
-      margin-top: 14px;
-      max-width: 760px;
-      font-size: 1.02rem;
-    }
-    .hero-stats {
-      margin-top: 24px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .hero-stat {
-      border-radius: 22px;
-      padding: 16px 18px;
-      background: rgba(255,255,255,0.7);
-      border: 1px solid var(--line);
-    }
-    .hero-stat strong {
-      display: block;
-      margin-top: 4px;
-      font-size: 1.25rem;
-      color: var(--ink);
-    }
-    .hero-stat span {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
     .shell {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -666,20 +609,6 @@ def index():
 </head>
 <body>
   <div class="page">
-    <section class="hero">
-      <span class="eyebrow">FaceImp Emotion Studio</span>
-      <h1>A more polished way to explore what the emotion model is seeing.</h1>
-      <p>
-        This live demo keeps the same trained checkpoint and Grad-CAM logic from the project, but wraps it in a cleaner experience:
-        capture a snapshot or upload an image, preview the exact crop sent to the model, and compare the strongest candidate emotions in a way that feels much more intentional.
-      </p>
-      <div class="hero-stats">
-        <div class="hero-stat"><span>Workflow</span><strong>Webcam + uploads</strong></div>
-        <div class="hero-stat"><span>Explainability</span><strong>Grad-CAM overlay</strong></div>
-        <div class="hero-stat"><span>Model</span><strong>ResNet18 checkpoint</strong></div>
-      </div>
-    </section>
-
     <div class="shell">
       <section class="panel">
         <div class="section-heading">
