@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore facial expression predictions with a trained model and Grad-CAM heatmaps.">
+  <title>Expression Studio | FaceImp</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/studio.css">
+  <script src="/static/studio.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/" aria-label="FaceImp home">
+        <span class="brand-mark" aria-hidden="true"></span>FaceImp<span class="brand-period">.</span>
+      </a>
+      <a class="source-link" href="https://github.com/Kris1807/FaceImp">Source code <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </header>
+
+  <main class="page">
+    <header class="page-heading">
+      <h1>Expression Studio</h1>
+      <p>Capture or upload a portrait to explore the model's expression predictions.</p>
+    </header>
+
+    <div class="workspace">
+      <section class="panel capture" aria-labelledby="captureHeading">
+        <header class="panel-heading">
+          <h2 id="captureHeading">Image capture</h2>
+          <span class="state" id="captureState" data-state="idle">Standby</span>
+        </header>
+
+        <div class="viewport" id="viewport" data-mode="idle">
+          <video id="video" autoplay playsinline muted hidden></video>
+          <img id="snapshot" alt="Portrait selected for analysis" hidden>
+          <canvas id="canvas" hidden></canvas>
+          <div class="viewfinder" aria-hidden="true"></div>
+          <div class="frame-grid" aria-hidden="true"></div>
+          <div class="viewport-empty" id="framePlaceholder">
+            <div class="scan-icon" aria-hidden="true"><span></span></div>
+            <strong>Ready for a portrait</strong>
+            <p>Start your camera or choose a photo.</p>
+          </div>
+        </div>
+
+        <div class="capture-controls">
+          <div class="actions">
+            <button class="button primary" id="startCamera" type="button"><span class="camera-icon" aria-hidden="true"></span>Start camera</button>
+            <button class="button primary" id="takePicture" type="button" hidden>Take picture</button>
+            <button class="button primary" id="confirmPicture" type="button" hidden>Analyze image</button>
+            <button class="button secondary" id="uploadButton" type="button"><span class="upload-icon" aria-hidden="true"></span>Upload image</button>
+            <button class="button secondary" id="retakePicture" type="button" hidden>Retake</button>
+            <button class="button secondary" id="stopCamera" type="button" hidden>Stop camera</button>
+            <input id="uploadInput" type="file" accept="image/*" hidden>
+          </div>
+          <p class="status" id="status" role="status" aria-atomic="true">Use a well-lit portrait with one face.</p>
+        </div>
+
+        <details class="capture-settings">
+          <summary>Crop settings</summary>
+          <div class="settings-body">
+            <label for="cropMode">Image framing</label>
+            <select id="cropMode">
+              <option value="face" selected>Face priority (default)</option>
+              <option value="tight">Tight crop</option>
+              <option value="portrait">Portrait crop</option>
+              <option value="square">Square crop</option>
+              <option value="full">Full image</option>
+            </select>
+            <p>Face priority tries to locate a face and uses a centered crop if detection is unavailable.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel analysis" aria-labelledby="resultHeading">
+        <header class="panel-heading">
+          <h2 id="resultHeading" tabindex="-1">Analysis</h2>
+          <span class="state" id="analysisState" data-state="idle">Awaiting image</span>
+        </header>
+
+        <div class="analysis-body" id="analysisBody" aria-busy="false">
+          <div class="result-empty" id="resultEmpty">
+            <div class="chart-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3 id="emptyTitle">No prediction yet</h3>
+            <p id="emptyCopy">Analyze a portrait to see the top expression and its confidence score.</p>
+          </div>
+
+          <div class="results" id="results" hidden>
+            <div class="prediction">
+              <div>
+                <span class="metric-label">Top prediction</span>
+                <strong id="predictionName"></strong>
+              </div>
+              <div>
+                <span class="metric-label">Confidence</span>
+                <strong id="predictionConfidence"></strong>
+              </div>
+            </div>
+            <h3 class="rank-heading">Top matches</h3>
+            <ol id="candidateList" class="candidate-list"></ol>
+          </div>
+
+          <section class="visuals" aria-labelledby="visualHeading">
+            <h3 id="visualHeading">What the model saw</h3>
+            <div class="preview-grid">
+              <figure>
+                <div class="preview" id="modelInputPlaceholder"><span class="preview-icon" aria-hidden="true"></span></div>
+                <img class="preview" id="modelInputPreview" alt="Grayscale crop used for prediction" hidden>
+                <figcaption>Model input</figcaption>
+              </figure>
+              <figure>
+                <div class="preview" id="gradCamPlaceholder"><span class="preview-icon heat-icon" aria-hidden="true"></span></div>
+                <img class="preview" id="gradCamPreview" alt="Grad-CAM heatmap over the model input" hidden>
+                <figcaption>Grad-CAM overlay</figcaption>
+              </figure>
+            </div>
+            <p>Warmer areas contributed more to the selected prediction.</p>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <p>FaceImp classifies visible expressions. A score can be high even when the prediction is wrong.</p>
+    </footer>
+  </main>
+</body>
+</html>
