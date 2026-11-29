@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore facial expression predictions with a trained model and Grad-CAM heatmaps.">
   <title>Expression Studio | FaceImp</title>
+  <script>
+    // A file preview cannot load the server's assets or run predictions.
+    if (window.location.protocol === 'file:') {
+      window.location.replace('https://faceimp.onrender.com/');
+    }
+  </script>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/studio.css">
   <script src="/static/studio.js" defer></script>
